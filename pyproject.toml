@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mellstroy-inator"
+version = "1.0.0"
+description = "Mellstroy-inator — rapid audio mashups with Mellstroy voice phrases"
+readme = "README.md"
+requires-python = ">=3.10"
+authors = [{ name = "Mellstroy-inator" }]
+dependencies = [
+    "numpy>=1.26",
+    "scipy>=1.11",
+    "soundfile>=0.12",
+    "sounddevice>=0.4",
+    "PyQt6>=6.6",
+]
+
+[project.optional-dependencies]
+stems = ["demucs"]
+vst = ["pedalboard"]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+mellstroy-inator = "mellstroy_inator.app:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+mellstroy_inator = ["assets/**/*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q"
